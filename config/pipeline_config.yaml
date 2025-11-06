@@ -1,0 +1,68 @@
+# Self-Driving Car Pipeline Configuration
+# This file controls the pipeline behavior and module settings
+
+pipeline:
+  # Logging configuration
+  # Options: debug, info, warn, error
+  log_level: "info"
+
+  # Input configuration
+  input:
+    # Input type: "video" or "images"
+    type: "images"
+
+    # Path to input images directory
+    images_path: "data/input/images/"
+
+    # Path to input video file
+    videos_path: "data/input/videos/challenge.mp4"
+
+  # Output configuration
+  output:
+    # Enable/disable saving processed images
+    save_images: true
+
+    # Save frequency: save every Nth frame (1 = save all frames)
+    save_frequency: 1
+
+    # Note: Output images will be saved in the run's log directory
+    # under an "output" subdirectory (e.g., logs/2025_11_06-17_35_30/output/)
+
+  # Module configuration
+  # Each module can be enabled/disabled and configured independently
+  modules:
+    # Preprocessing module
+    preprocess:
+      enabled: true
+
+      # Target resolution for resizing
+      # Set to 0 to disable resizing
+      resize_width: 640
+      resize_height: 480
+
+    # Detection module
+    detector:
+      enabled: true
+
+      # Confidence threshold for detections
+      confidence_threshold: 0.5
+
+    # Visualization module
+    visualization:
+      enabled: true
+
+      # Draw bounding boxes
+      draw_boxes: true
+
+      # Draw labels with confidence scores
+      draw_labels: true
+
+# Notes:
+# - To process video instead of images, change input.type to "video"
+#   (videos_path will be used automatically based on the type)
+# - To process images, change input.type to "images"
+#   (images_path will be used automatically based on the type)
+# - To disable a module, set its "enabled" field to false
+# - To save fewer images, increase save_frequency (e.g., 10 saves every 10th frame)
+# - Log files and output images are saved in timestamped directories for each run
+#   under the logs/ directory (e.g., logs/2025_11_06-17_35_30/)
