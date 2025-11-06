@@ -70,6 +70,16 @@ public:
                                  cv::Mat& output);
 
     /**
+     * @brief Resize image by applying uniform scale factor
+     * @param input Input image
+     * @param output Output resized image
+     * @param scale Scale factor to apply to both width and height
+     */
+    static void resizeByScale(const cv::Mat& input,
+                             cv::Mat& output,
+                             double scale);
+
+    /**
      * @brief Generate timestamp string for filenames
      * @return Timestamp string (format: YYYYMMDD_HHMMSS_mmm)
      */

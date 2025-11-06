@@ -68,11 +68,6 @@ FrameDataPtr ImageLoader::getNextFrame() {
     frame_data->processed_image = image.clone();
     frame_data->source_path = image_path;
 
-    std::stringstream ss;
-    ss << "ImageLoader: Loaded image " << (current_index_ + 1) << "/" << image_files_.size()
-       << " - " << image_path << " (" << image.cols << "x" << image.rows << ")";
-    LOG_DEBUG(ss.str());
-
     current_index_++;
     processed_frame_count_++;
 

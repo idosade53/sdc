@@ -167,6 +167,20 @@ void ImageUtils::resizeKeepAspect(const cv::Mat& image,
     cv::resize(image, output, cv::Size(new_width, new_height));
 }
 
+void ImageUtils::resizeByScale(const cv::Mat& input,
+                               cv::Mat& output,
+                               double scale) {
+    if (input.empty() || scale <= 0.0) {
+        output = input.clone();
+        return;
+    }
+
+    int new_width = static_cast<int>(input.cols * scale);
+    int new_height = static_cast<int>(input.rows * scale);
+
+    cv::resize(input, output, cv::Size(new_width, new_height));
+}
+
 std::string ImageUtils::getTimestampString() {
     auto now = std::chrono::system_clock::now();
     auto time_t = std::chrono::system_clock::to_time_t(now);

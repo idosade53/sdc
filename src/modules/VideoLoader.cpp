@@ -30,6 +30,10 @@ bool VideoLoader::initialize() {
         return false;
     }
 
+    return loadVideo();
+}
+
+bool VideoLoader::loadVideo() {
     // Open video file
     video_capture_.open(video_path_);
     if (!video_capture_.isOpened()) {
@@ -84,13 +88,6 @@ FrameDataPtr VideoLoader::getNextFrame() {
     std::stringstream source_ss;
     source_ss << video_path_ << " [frame " << current_frame_index_ << "]";
     frame_data->source_path = source_ss.str();
-
-    if (current_frame_index_ % 100 == 0) {  // Log every 100 frames
-        std::stringstream ss;
-        ss << "VideoLoader: Frame " << current_frame_index_ << "/" << total_frames_
-           << " (" << frame.cols << "x" << frame.rows << ")";
-        LOG_DEBUG(ss.str());
-    }
 
     current_frame_index_++;
     processed_frame_count_++;

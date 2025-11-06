@@ -1,6 +1,7 @@
 #pragma once
 
 #include "pipeline/FrameData.h"
+#include "logger/Logger.h"
 #include <string>
 #include <memory>
 
@@ -64,6 +65,7 @@ protected:
     std::string module_name_;
     bool enabled_;
     int processed_frame_count_;
+    Logger& logger_;  // Reference to singleton logger instance
 };
 
 } // namespace sdc

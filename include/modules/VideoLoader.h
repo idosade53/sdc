@@ -60,6 +60,12 @@ public:
     cv::Size getFrameSize() const;
 
 private:
+    /**
+     * @brief Load video file and retrieve properties
+     * @return true if video loaded successfully
+     */
+    bool loadVideo();
+
     std::string video_path_;
     cv::VideoCapture video_capture_;
     int total_frames_;

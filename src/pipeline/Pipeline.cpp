@@ -59,6 +59,11 @@ bool Pipeline::processFrame(FrameDataPtr frame_data) {
         return false;
     }
 
+    // Log frame processing start
+    std::stringstream ss;
+    ss << "Processing frame_id=" << frame_data->frame_id;
+    LOG_DEBUG(ss.str());
+
     // Process through each enabled module
     for (auto& module : modules_) {
         if (!module->isEnabled()) {

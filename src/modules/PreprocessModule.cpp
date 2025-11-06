@@ -1,5 +1,6 @@
 #include "modules/PreprocessModule.h"
 #include "logger/Logger.h"
+#include "utils/ImageUtils.h"
 #include <sstream>
 
 namespace sdc {
@@ -46,13 +47,16 @@ bool PreprocessModule::process(FrameDataPtr frame_data) {
     if (do_resize_) {
         cv::Size current_size = processed.size();
         if (current_size.width != resize_width_ || current_size.height != resize_height_) {
-            cv::resize(processed, processed, cv::Size(resize_width_, resize_height_));
+            // Calculate scale factor based on width
+            double scale = static_cast<double>(resize_width_) / current_size.width;
+            utils::ImageUtils::resizeByScale(processed, processed, scale);
 
             if (processed_frame_count_ == 0) {  // Log first frame
                 std::stringstream ss;
                 ss << "PreprocessModule: Resizing from "
                    << current_size.width << "x" << current_size.height
-                   << " to " << resize_width_ << "x" << resize_height_;
+                   << " to " << processed.cols << "x" << processed.rows
+                   << " (scale: " << scale << ")";
                 LOG_DEBUG(ss.str());
             }
         }

@@ -4,7 +4,7 @@
 pipeline:
   # Logging configuration
   # Options: debug, info, warn, error
-  log_level: "info"
+  log_level: "debug"
 
   # Input configuration
   input:
